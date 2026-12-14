@@ -1,216 +1,227 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pracryptmate · Password Generator</title>
+    <meta name="description" content="Offline password and passphrase generator with strength and breach checks. Nothing leaves your device." />
+    <meta name="author" content="Mohammad Khaled Abu Mattar" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Blocking on purpose: sets the saved theme before first paint, so there is no flash. -->
+    <script src="%BASE_URL%theme.js"></script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <!--
+      THESIS: the password is a poster. Pinned direction: maximalism + brutalism. Refuses the quiet card-on-grey utility page.
+      OWN-WORLD: halftone dot ground, 3px ink borders, square corners, hard 8px offset shadows, acid lime / hot pink / electric blue / orange blocks, Archivo at 125% width and 900 weight, JetBrains Mono for the secret.
+      STORY: land on a loud block holding a ready secret; hit the giant COPY slab; tune in the stacked control blocks; check a password in the second tab.
+      FIRST VIEWPORT: giant wordmark, a ticker of live random characters, folder tabs, then the secret slab (left, sticky on desktop) beside the control stack (right).
+      FORM: pinned by the brief (no roll). Seed: user-pinned.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+    -->
+    <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.2 6.9C3.8 8.6 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1.1" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></symbol>
+      <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5S9.7 5.9 12 3.5Z" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z" /><path d="M12 10v4.5M12 17.2v.1" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z" /><path d="m8.8 12.2 2.3 2.3 4.2-4.4" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" /></symbol>
+    </svg>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Pracryptmate</title>
-
-    <meta name="description" content="Password Generator">
-    <meta name="robots" content="index, follow">
-    <meta name="keywords" content="Password Generator">
-    <meta name="author" content="Mohammad Khaled Abu Mattar">
-    <meta name="theme-color" content="#000000">
-
-    <link rel="manifest" href="./manifest.json">
-
-    <link rel="icon" href="./assets/icons/favicon.ico">
-    <link rel="apple-touch-icon" href="./assets/icons/logo192.png">
-    <link rel="stylesheet" href="./assets/css/background-style.css">
-    <link rel="stylesheet" href="./assets/css/style.css">
-</head>
-
-<body class="">
-    <div class="stars__box">
-        <div id='stars'></div>
-        <div id='stars2'></div>
-        <div id='stars3'></div>
-    </div>
-    <div class="floating">
-        <button class="floating__btn add-button" title="Install App" style="display: block;">
-            <svg height="48" width="48" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" clip-rule="evenodd" id="install__app"
-                    d="M8 7C8 4.23858 10.2386 2 13 2H35C37.7614 2 40 4.23858 40 7V41C40 43.7614 37.7614 46 35 46H13C10.2386 46 8 43.7614 8 41V7ZM13 6C12.4477 6 12 6.44772 12 7V41C12 41.5523 12.4477 42 13 42H35C35.5523 42 36 41.5523 36 41V7C36 6.44772 35.5523 6 35 6H13ZM18 10C18 9.44772 18.4477 9 19 9H29C29.5523 9 30 9.44772 30 10V12C30 12.5523 29.5523 13 29 13H19C18.4477 13 18 12.5523 18 12V10ZM24 39C25.6569 39 27 37.6569 27 36C27 34.3431 25.6569 33 24 33C22.3431 33 21 34.3431 21 36C21 37.6569 22.3431 39 24 39Z">
-                </path>
-            </svg>
+    <header class="top">
+      <h1 class="logo">Pracrypt<span>mate</span></h1>
+      <div class="top-actions">
+        <button type="button" id="install" class="btn quiet" data-i18n="install" hidden>Install app</button>
+        <label class="select">
+          <svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg>
+          <select id="lang" data-i18n-aria="language" aria-label="Language"></select>
+        </label>
+        <button type="button" id="theme" class="btn icon-btn" data-choice="system">
+          <svg class="icon theme-system" aria-hidden="true"><use href="#i-auto" /></svg>
+          <svg class="icon theme-light" aria-hidden="true"><use href="#i-sun" /></svg>
+          <svg class="icon theme-dark" aria-hidden="true"><use href="#i-moon" /></svg>
         </button>
-    </div>
+      </div>
+    </header>
 
-    <section class="box">
-        <button class="btn btn__exit__info box__hide" id="exit__info">
-            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-                stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-        </button>
-        <div class="title">
-            <h1>Pracrypt<span>mate</span></h1>
-        </div>
-        <div id="box">
-            <ul class="tab__group">
-                <li class="tab active" id="password__generator__tab">
-                    <button class="btn tab__btn" id="password__generator__btn">Password Generator</button>
-                </li>
-                <li class="tab" id="password__checkup__tab">
-                    <button class="btn tab__btn" id="password__checkup__btn">Password Checkup</button>
-                </li>
-            </ul>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
-            <div id="password__generator__box">
+    <main>
+      <div role="tablist" class="tabs">
+        <button type="button" role="tab" id="tab-gen" aria-controls="gen" aria-selected="true" data-i18n="tabGenerate">Generate</button>
+        <button type="button" role="tab" id="tab-check" aria-controls="check" aria-selected="false" tabindex="-1" data-i18n="tabCheck">Check</button>
+      </div>
 
-                <div class="title">
-                    <h2>Password Generator</h2>
-                </div>
-
-                <div class="result__box">
-                    <input type="text" id="result" placeholder="New Password Generator" readonly>
-                    <button id="copy" class="btn">Copy</button>
-                </div>
-
-                <div class="password__box">
-                    <p class="password__strength" id="generate__strength">
-                        <span id="generate__strength__score"></span>
-                        <span id="generate__strength__feedback" class='feedback'></span>
-                    </p>
-                    <button id="generate__strength__feedback__btn" class="btn info__btn info__btn__hide"
-                        title="Show More Info">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none"
-                            stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="16" x2="12" y2="12"></line>
-                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                        </svg>
-                    </button>
-                </div>
-
-                <div class="alert__box">
-                    <span class="alert" id="alert">
-                        <span class="message" id="message"></span>
-                    </span>
-                </div>
-
-                <div class="btn__settings">
-                    <button id="settings__btn" class="btn">Settings</button>
-                </div>
-
-                <div class="items items__hide" id="settings">
-                    <div class="item">
-                        <label>Password Length :</label>
-                        <input type="number" placeholder="Password Length" min="6" value="20" id="password__length">
-                    </div>
-                    <div class="item">
-                        <label for="uppercase">Include Uppercase :</label>
-                        <input type="checkbox" id="uppercase" checked>
-                    </div>
-                    <div class="item">
-                        <label for="lowercase">Include Lowercase :</label>
-                        <input type="checkbox" id="lowercase" checked>
-                    </div>
-                    <div class="item">
-                        <label for="numbers">Include Numbers :</label>
-                        <input type="checkbox" id="numbers" checked>
-                    </div>
-                    <div class="item">
-                        <label for="symbols">Include Symbols :</label>
-                        <input type="checkbox" id="symbols" checked>
-                    </div>
-                    <div class="item">
-                        <label>Custom Characters :</label>
-                        <input type="text" placeholder="Custom Characters" id="custom__characters">
-                    </div>
-                </div>
-
-                <div class="btn__box">
-                    <button id="generate" class="btn btn__block">Generate Password</button>
-                </div>
-            </div>
-
-            <div id="password__checkup__box" class="box__hide">
-
-                <div class="title">
-                    <h2>Password Checkup</h2>
-                </div>
-
-                <div class="items">
-                    <div class="item">
-                        <label>Enter Password:</label>
-                        <input type="text" placeholder="Enter Password" id="check__password">
-                    </div>
-                </div>
-
-                <div class="password__box">
-                    <p class="password__strength" id="password__strength">
-                        <span id="password__strength__score"></span>
-                        <span id="password__strength__feedback" class='feedback'></span>
-                    </p>
-                    <button id="password__strength__feedback__btn" class="btn info__btn info__btn__hide"
-                        title="Show More Info">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none"
-                            stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="16" x2="12" y2="12"></line>
-                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+      <section id="gen" role="tabpanel" aria-labelledby="tab-gen" class="panel">
+        <div class="col-main">
+        <div class="hero">
+          <output id="out" class="secret" aria-live="polite" dir="ltr"></output>
+          <div class="hero-actions">
+            <button type="button" id="copy" class="btn primary">
+              <svg class="icon i-idle" aria-hidden="true"><use href="#i-copy" /></svg>
+              <svg class="icon i-done" aria-hidden="true"><use href="#i-check" /></svg>
+              <span data-i18n="copy">Copy</span>
+            </button>
+            <button type="button" id="regen" class="btn icon-btn" data-i18n-aria="new" data-i18n-title="new">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg>
+            </button>
+            <button type="button" id="gen-breach" class="btn icon-btn" data-i18n-title="checkBreaches" data-i18n-aria="checkBreaches" title="Check known breaches" aria-label="Check known breaches">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>
+            </button>
+            <button type="button" id="hide" class="btn icon-btn" aria-pressed="false" data-i18n-title="blurTitle">
+              <svg class="icon i-shown" aria-hidden="true"><use href="#i-eye" /></svg>
+              <svg class="icon i-hidden" aria-hidden="true"><use href="#i-eye-off" /></svg>
+            </button>
+          </div>
+          <div class="strength" id="gen-strength">
+            <meter class="sr-only" min="0" max="4" value="0" data-i18n-aria="strength"></meter>
+            <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p><strong class="strength-label"></strong> <span class="strength-detail"></span></p>
+          </div>
         </div>
 
-        <div id="info__box" class="box__hide">
-            <div class="title">
-                <h2>Password Information</h2>
-            </div>
-            <div id="generate__strength__feedback__moreinfo" class='info info__hide'></div>
-            <div id="password__strength__feedback__moreinfo" class='info info__hide'></div>
         </div>
 
-    </section>
+        <div class="col-side">
+        <form id="opts" class="settings" autocomplete="off">
+          <fieldset class="segmented">
+            <label><input type="radio" name="mode" value="random" checked /><span data-i18n="random">Random</span></label>
+            <label><input type="radio" name="mode" value="passphrase" /><span data-i18n="passphrase">Passphrase</span></label>
+            <label><input type="radio" name="mode" value="pin" /><span data-i18n="pin">PIN</span></label>
+          </fieldset>
+
+          <div class="slider only-random">
+            <label for="size" data-i18n="length">Length</label>
+            <input type="number" class="num" data-range="size" min="4" max="128" data-i18n-aria="length" />
+            <input type="range" id="size" name="size" min="4" max="128" value="20" />
+          </div>
+
+          <div class="slider only-pin">
+            <label for="pinSize" data-i18n="digits">Digits</label>
+            <input type="number" class="num" data-range="pinSize" min="4" max="32" data-i18n-aria="digits" />
+            <input type="range" id="pinSize" name="pinSize" min="4" max="32" value="4" />
+          </div>
+
+          <div class="slider only-phrase">
+            <label for="words" data-i18n="words">Words</label>
+            <input type="number" class="num" data-range="words" min="3" max="12" data-i18n-aria="words" />
+            <input type="range" id="words" name="words" min="3" max="12" value="5" />
+          </div>
+
+          <fieldset class="chips only-random">
+            <label class="chip"><input type="checkbox" name="upper" checked /><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>A-Z</span></label>
+            <label class="chip"><input type="checkbox" name="lower" checked /><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>a-z</span></label>
+            <label class="chip"><input type="checkbox" name="digits" checked /><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>0-9</span></label>
+            <label class="chip"><input type="checkbox" name="symbols" checked /><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span dir="ltr">!@#$</span></label>
+          </fieldset>
+
+          <fieldset class="chips only-phrase">
+            <label class="chip"><input type="checkbox" name="capitalize" checked /><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="capitalize">Capitalize</span></label>
+            <label class="chip"><input type="checkbox" name="number" checked /><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="addDigit">Add a digit</span></label>
+            <label class="field inline"><span data-i18n="separator">Separator</span> <input type="text" name="separator" value="-" maxlength="3" size="3" dir="ltr" /></label>
+          </fieldset>
+
+          <label class="switch only-random"><input type="checkbox" name="noAmbiguous" /><span data-i18n="avoidAmbiguous">Avoid look-alikes (I l 1 O 0)</span></label>
+
+          <details class="disclosure only-random">
+            <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron" /></svg><span data-i18n="customChars">Custom characters</span></summary>
+            <div class="disclosure-body">
+              <label class="field"><span data-i18n="alsoInclude">Also include</span><input type="text" name="custom" spellcheck="false" dir="ltr" /></label>
+              <label class="field"><span data-i18n="neverUse">Never use</span><input type="text" name="exclude" spellcheck="false" dir="ltr" /></label>
+            </div>
+          </details>
+        </form>
+
+        <div class="extras">
+          <label class="switch"><input type="checkbox" id="auto-clear" /><span data-i18n="autoClear">Clear clipboard 30 s after copying</span></label>
+
+          <details id="bulk" class="disclosure">
+            <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron" /></svg><span data-i18n="generateMany">Generate many</span></summary>
+            <div class="disclosure-body">
+              <div class="row">
+                <label class="field inline"><span data-i18n="howMany">How many</span> <input type="number" id="bulk-count" min="2" max="100" value="10" /></label>
+                <button type="button" id="bulk-go" class="btn" data-i18n="generateList">Generate list</button>
+              </div>
+              <ol id="bulk-list" class="list" dir="ltr"></ol>
+              <div class="row">
+                <button type="button" id="bulk-copy" class="btn quiet" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span data-i18n="copyAll">Copy all</span>
+                </button>
+                <button type="button" id="bulk-download" class="btn quiet" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg><span data-i18n="download">Download .txt</span>
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <details id="history" class="disclosure">
+            <summary><svg class="icon chev" aria-hidden="true"><use href="#i-chevron" /></svg><span data-i18n="recentlyCopied">Recently copied</span> <small data-i18n="recentNote">(this tab only, never saved)</small></summary>
+            <div class="disclosure-body">
+              <ol id="history-list" class="list" dir="ltr"></ol>
+              <button type="button" id="history-clear" class="btn quiet" data-i18n="clear">Clear</button>
+            </div>
+          </details>
+
+          <p class="hint keys" id="keys-hint"></p>
+        </div>
+        </div>
+      </section>
+
+      <section id="check" role="tabpanel" aria-labelledby="tab-check" class="panel" hidden>
+        <div class="col-main">
+        <div class="hero">
+          <label class="hero-label" for="check-input" data-i18n="passwordToCheck">Password to check</label>
+          <div class="check-field">
+            <input type="password" id="check-input" class="secret-input" autocomplete="off" spellcheck="false" dir="ltr" />
+            <button type="button" id="check-show" class="btn icon-btn" aria-pressed="false">
+              <svg class="icon i-shown" aria-hidden="true"><use href="#i-eye" /></svg>
+              <svg class="icon i-hidden" aria-hidden="true"><use href="#i-eye-off" /></svg>
+            </button>
+          </div>
+          <div class="strength" id="check-strength">
+            <meter class="sr-only" min="0" max="4" value="0" data-i18n-aria="strength"></meter>
+            <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p><strong class="strength-label"></strong> <span class="strength-detail"></span></p>
+          </div>
+          <p class="hint" data-i18n="checkedLocally">Checked on this device. Nothing is sent unless you press the breach check.</p>
+        </div>
+
+        </div>
+
+        <div class="col-side">
+        <div class="findings">
+          <p id="check-warning" class="callout warn" hidden></p>
+          <ul id="check-tips" class="tips"></ul>
+          <dl id="check-times" class="times" hidden></dl>
+        </div>
+
+        <div class="breach">
+          <button type="button" id="pwned-go" class="btn" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><span data-i18n="checkBreaches">Check known breaches</span>
+          </button>
+          <p id="pwned-out" aria-live="polite"></p>
+          <p class="hint" id="hibp-note"></p>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
     <footer>
-        <p>
-            All Copyrights Reserved © 2020
-            <script>
-                new Date().getFullYear() > 2020 && document.write(" - " + new Date().getFullYear());
-            </script>,
-            Made With <mark>❤</mark> &amp; a lot ☕ By
-            <a href="https://mkabumattar.github.io/">MohammadKhaled Abu Mattar</a>
-        </p>
+      © 2020-<span id="year"></span>
+      <a href="https://mkabumattar.github.io/">Mohammad Khaled Abu Mattar</a> ·
+      <a href="https://github.com/MKAbuMattar/Password-Generator" data-i18n="source">Source</a>
     </footer>
-
-    <script>
-        (function () {
-            function async_load() {
-                var s = document.createElement('script');
-                s.type = 'text/javascript';
-                s.async = true;
-                s.src = './assets/js/zxcvbn.js';
-                var x = document.getElementsByTagName('script')[0];
-                x.parentNode.insertBefore(s, x);
-            }
-            if (window.attachEvent)
-                window.attachEvent('onload', async_load);
-            else
-                window.addEventListener('load', async_load, false);
-        })();
-    </script>
-    <script>
-        (function () {
-            function async_load() {
-                var s = document.createElement('script');
-                s.type = 'text/javascript';
-                s.async = true;
-                s.src = './assets/js/mustache.js';
-                var x = document.getElementsByTagName('script')[0];
-                x.parentNode.insertBefore(s, x);
-            }
-            if (window.attachEvent)
-                window.attachEvent('onload', async_load);
-            else
-                window.addEventListener('load', async_load, false);
-        })();
-    </script>
-    <script src="./assets/js/script.js"></script>
-</body>
-
+  </body>
 </html>

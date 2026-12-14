@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    // Lint + format (the project's only formatter; see biome.json)
+    "biomejs.biome",
+    // Run and debug src/**/*.test.ts from the editor
+    "vitest.explorer",
+    // Inline translations and missing-key warnings for src/i18n/locales
+    "lokalise.i18n-ally",
+    "usernamehw.errorlens",
+    "aaron-bond.better-comments",
+    "wayou.vscode-todo-highlight",
+    "Gruntfuggly.todo-tree"
+  ],
+  // These would reformat or lint against Biome's rules.
+  "unwantedRecommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
+}
