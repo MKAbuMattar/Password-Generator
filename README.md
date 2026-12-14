@@ -69,7 +69,7 @@ Dependencies are pinned to exact versions (`.npmrc` has `save-exact=true`); Depe
 
 ```sh
 pnpm install
-pnpm dev          # http://localhost:5173/Password-Generator/
+pnpm dev          # http://localhost:5173/
 pnpm check        # lint, typecheck, test, build: what CI runs
 pnpm format       # auto-fix lint and formatting
 ```

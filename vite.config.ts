@@ -13,8 +13,8 @@ const csp: Plugin = {
 };
 
 export default defineConfig({
-  // GitHub Pages serves the repo under /Password-Generator/.
-  base: '/Password-Generator/',
+  // Relative asset URLs: the same build works on GitHub Pages (/Password-Generator/) and Vercel (/).
+  base: './',
   // The lazy zxcvbn dictionary chunk is ~1.2 MB by design.
   build: {
     target: 'es2022',

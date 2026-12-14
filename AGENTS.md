@@ -8,7 +8,7 @@ Read [PRODUCT.md](PRODUCT.md) for what must stay true and [DESIGN.md](DESIGN.md)
 
 ```sh
 pnpm install
-pnpm dev       # http://localhost:5173/Password-Generator/
+pnpm dev       # http://localhost:5173/
 pnpm check     # biome + tsc + vitest + vite build; must pass before any change is done
 pnpm format    # biome auto-fix
 ```
