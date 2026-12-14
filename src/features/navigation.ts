@@ -34,6 +34,16 @@ export function initNavigation() {
       if (step) selectTab(all[(all.indexOf(t) + step + all.length) % all.length]);
     });
   }
+  // Shield button on the generator: hand the current secret to the checker and run the breach check.
+  $('gen-breach').addEventListener('click', () => {
+    const out = $('out');
+    if (out.classList.contains('error') || !out.textContent) return;
+    const input = $<HTMLInputElement>('check-input');
+    input.value = out.textContent;
+    input.dispatchEvent(new Event('input'));
+    selectTab($<HTMLButtonElement>('tab-check'));
+    $<HTMLButtonElement>('pwned-go').click();
+  });
   // ?tab=check and ?mode= come from links and the installed app's shortcuts; they beat the saved tab.
   const params = new URLSearchParams(location.search);
   const wanted = params.get('tab') === 'check' ? 'tab-check' : params.has('mode') ? 'tab-gen' : null;

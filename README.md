@@ -16,6 +16,7 @@ Live: https://mkabumattar.github.io/Password-Generator/
 - Entropy in bits, zxcvbn score and crack time for every result
 - Digits and symbols shown in their own colors, so look-alikes are easy to read
 - Hide button blurs the result for screen sharing
+- Shield button sends the generated password to the Check tab and runs the breach check in one press
 - Optional clipboard clear 30 seconds after copying
 - Keyboard shortcuts: `N` new, `C` copy
 - Bulk mode: up to 100 at once, copy all or download as `.txt`

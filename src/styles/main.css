@@ -1218,8 +1218,18 @@ footer a {
     max-width: 9rem;
   }
 
+  /* Copy gets its own full-width row; the icon buttons split the row below. */
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  #copy {
+    flex-basis: 100%;
+  }
+
   .hero-actions .icon-btn {
-    width: 3.5rem;
+    flex: 1;
+    min-height: 3.5rem;
   }
 }
 
